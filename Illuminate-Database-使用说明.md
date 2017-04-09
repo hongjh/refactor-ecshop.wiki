@@ -1,5 +1,3 @@
-[官方链接](https://packagist.org/packages/illuminate/database)
-
 ## Illuminate Database
 
 The Illuminate Database component is a full database toolkit for PHP, providing an expressive query builder, ActiveRecord style ORM, and schema builder. It currently supports MySQL, Postgres, SQL Server, and SQLite. It also serves as the database layer of the Laravel PHP framework.
@@ -70,3 +68,5 @@ $users = User::where('votes', '>', 1)->get();
 ```
 
 For further documentation on using the various database facilities this library provides, consult the [Laravel framework documentation](https://laravel.com/docs).
+
+[官方链接](https://packagist.org/packages/illuminate/database)
