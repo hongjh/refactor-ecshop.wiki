@@ -9,6 +9,12 @@ server {
 #        try_files $uri $uri/ /index.php?$args;
     }
 
+    # 原有后台所有 admin/*.php 执行自己流程
+    # 其它的进行重写
+    location ~ ^/admin/(?![a-zA-Z0-9_/]+\.php).*$ {
+        try_files $uri $uri/ /admin/admin.php?$args;
+    }
+
     error_page  404              /404.html;
 
     # redirect server error pages to the static page /50x.html
