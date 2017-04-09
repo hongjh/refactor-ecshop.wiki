@@ -3,16 +3,10 @@ server {
     listen       80;
     server_name  refactor-ecshop.com;
 
-    root   /wwwroot/refactor-ecshop/upload;
+    root   /wwwroot/refactor-ecshop/upload/public;
     index       index.php index.html;
     location / {
-#        try_files $uri $uri/ /index.php?$args;
-    }
-
-    # 原有后台所有 admin/*.php 执行自己流程
-    # 其它的进行重写
-    location ~ ^/admin/(?![a-zA-Z0-9_/]+\.php).*$ {
-        try_files $uri $uri/ /admin/admin.php?$args;
+        try_files $uri $uri/ /laravel.php?$args;
     }
 
     error_page  404              /404.html;
