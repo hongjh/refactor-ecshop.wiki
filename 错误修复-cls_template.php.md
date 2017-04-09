@@ -10,7 +10,7 @@ Deprecated: preg_replace(): The /e modifier is deprecated, use preg_replace_call
 preg_replace() 函数中用到的修饰符 /e 在 PHP5.5.x 中已经被弃用了。
 如果你的PHP版本恰好是PHP5.5.X，那你的ECSHOP肯定就会报类似这样的错误。
 
-###解决办法：
+### 解决办法：
 
 一、将 cls_template.php的300行
 ```
