@@ -69,13 +69,13 @@
 ### 二、IIS 服务器
 
 
-* 1、首先请进入以下网址 http://www.helicontech.com/download/，下载免费版的
+1. 首先请进入以下网址 http://www.helicontech.com/download/，下载免费版的
     ISAPI_Rewrite组件：ISAPI_Rewrite Lite ( freeware )。如果您仅仅是测试用途使用
     这个就足够了，如果您是商业应用建议您购买完整版的 ISAPI_Rewrite Full。
 
     如果您无法访问以上网址，您也可以到我们的网站上下载：http://www.ecshop.com
 
-* 2、点击下载到本地的文件 isapi_rwl_x86_0064.msi （该文件名和您下载的版本有关）
+2. 点击下载到本地的文件 isapi_rwl_x86_0064.msi （该文件名和您下载的版本有关）
     进行安装，安装成功之后进入安装目录（默认在
     C:/Program Files/Helicon/ISAPI_Rewrite）找到httpd.ini文件，点击右键将文件只读
     属性去掉。然后进入： 开始菜单->程序->Helicon->ISAPI_Rewrite->httpd.ini，
@@ -86,10 +86,11 @@
 4. 保存 httpd.ini，进入 ecshop 管理中心->商店设置，将 URL 重写设置为启用。
 
 
-[ISAPI_Rewrite]
+**[ISAPI_Rewrite]**
 
-**为了确保重写规则不影响服务器上的其他站点**
-**请将下面的语句前的#号去掉，并将(?:www\.)?site1\.com改为商店所在域名**
+- 为了确保重写规则不影响服务器上的其他站点
+- 请将下面的语句前的#号去掉，并将(?:www\.)?site1\.com改为商店所在域名
+
 ```
 #RewriteCond %{HTTP:Host} (?:www\.)?site1\.com
 
