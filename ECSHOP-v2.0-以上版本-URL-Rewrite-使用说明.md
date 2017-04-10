@@ -2,9 +2,8 @@
 
 ### 一、Apache 服务器
 
-
-* 1、首先您需要找到 Apache 安装目录，之后找到 conf 目录下的 httpd.conf 文件。
-* 2、将下面的代码复制到 httpd.conf 文件中，注意将 /ecshop 替换为您的商店的实际
+1. 首先您需要找到 Apache 安装目录，之后找到 conf 目录下的 httpd.conf 文件。
+2. 将下面的代码复制到 httpd.conf 文件中，注意将 /ecshop 替换为您的商店的实际
    安装目录。
 ```
 <Directory /ecshop>
@@ -12,24 +11,24 @@
     AllowOverride All
 </Directory>
 ```
-* 3、在 httpd.conf 中搜索 LoadModule rewrite_module，将该行前面的 # 号删除。
+3. 在 httpd.conf 中搜索 LoadModule rewrite_module，将该行前面的 # 号删除。
       如果您的 Apache 是1.3.x版本还需要查找 AddModule mod_rewrite.c，
       请将前面的#删除。
-* 4、保存 httpd.conf。
-* 5、将 ecshop 目录下的 htaccess.txt 重命名为 .htaccess。
-* 6、重新启动 Apache。
-* 7、进入 ecshop 管理中心->商店设置，将 URL 重写设置为启用。
+4. 保存 httpd.conf。
+5. 将 ecshop 目录下的 htaccess.txt 重命名为 .htaccess。
+6. 重新启动 Apache。
+7. 进入 ecshop 管理中心->商店设置，将 URL 重写设置为启用。
 
    如果您想通过 httpd.conf 来设置重写规则，请按照下面的步骤操作：
-* 1、执行上面第1-3步操作。
-* 2、找到您的商店所在的虚拟主机段，如：
+1. 执行上面第1-3步操作。
+2. 找到您的商店所在的虚拟主机段，如：
 ```
     <VirtualHost 127.0.0.1>
         DocumentRoot "/home/ecshop/"
         ServerName www.ecshop.com
     </VirtualHost>
 ```
-* 3、将下面的内容加入在</VirtualHost>之前
+3. 将下面的内容加入在</VirtualHost>之前
 ```
     <IfModule mod_rewrite.c>
     RewriteEngine On
@@ -82,16 +81,16 @@
     属性去掉。然后进入： 开始菜单->程序->Helicon->ISAPI_Rewrite->httpd.ini，
     点击打开 httpd.ini 文件。
 
-* 3、复制下面的内容到httpd.ini文件
+3. 复制下面的内容到httpd.ini文件
 
-* 4、保存 httpd.ini，进入 ecshop 管理中心->商店设置，将 URL 重写设置为启用。
+4. 保存 httpd.ini，进入 ecshop 管理中心->商店设置，将 URL 重写设置为启用。
 
 
 [ISAPI_Rewrite]
 
-# 为了确保重写规则不影响服务器上的其他站点
-# 请将下面的语句前的#号去掉，并将(?:www\.)?site1\.com改为商店所在域名
-
+**为了确保重写规则不影响服务器上的其他站点**
+**请将下面的语句前的#号去掉，并将(?:www\.)?site1\.com改为商店所在域名**
+```
 #RewriteCond %{HTTP:Host} (?:www\.)?site1\.com
 
 RewriteRule ^(.*)/index.html$                $1/index\.php           [I]
@@ -131,3 +130,4 @@ RewriteRule ^(.*)/exchange-([0-9]+)-min([0-9]+)-max([0-9]+)-([0-9]+)-(.+)-([a-zA
 RewriteRule ^(.*)/exchange-([0-9]+)-([0-9]+)-(.+)-([a-zA-Z]+)(.*)\.html$                         $1/exchange\.php\?cat_id=$2&page=$3&sort=$4&order=$5 [I]
 RewriteRule ^(.*)/exchange-([0-9]+)-([0-9]+)(.*)\.html$                                          $1/exchange\.php\?cat_id=$2&page=$3  [I]
 RewriteRule ^(.*)/exchange-([0-9]+)(.*)\.html$                                                   $1/exchange\.php\?cat_id=$2  [I]
+```
